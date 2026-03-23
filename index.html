@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 提示词生成器</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">AI 提示词生成器</span>
+        </div>
+        <p class="header-sub">将你的想法转化为专业的 AI 提示词</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="input-section">
+        <div class="card">
+          <h2 class="section-title">描述你的需求</h2>
+
+          <div class="form-group">
+            <label class="label" for="description">需求描述</label>
+            <textarea
+              id="description"
+              class="textarea"
+              placeholder="例如：帮我写一篇关于人工智能对就业影响的分析文章，需要有数据支撑，面向非技术读者..."
+              rows="5"
+            ></textarea>
+            <span class="char-count"><span id="charCount">0</span> 字</span>
+          </div>
+
+          <div class="form-group">
+            <label class="label">选择 AI 模型</label>
+            <div class="model-grid" id="modelGrid">
+              <div class="model-card active" data-model="chatgpt">
+                <div class="model-icon chatgpt">GPT</div>
+                <div class="model-info">
+                  <div class="model-name">ChatGPT</div>
+                  <div class="model-desc">结构化 · 角色设定</div>
+                </div>
+                <div class="model-check">✓</div>
+              </div>
+              <div class="model-card" data-model="claudecode">
+                <div class="model-icon claude">CC</div>
+                <div class="model-info">
+                  <div class="model-name">ClaudeCode</div>
+                  <div class="model-desc">任务分解 · XML结构</div>
+                </div>
+                <div class="model-check">✓</div>
+              </div>
+              <div class="model-card" data-model="gemini">
+                <div class="model-icon gemini">G</div>
+                <div class="model-info">
+                  <div class="model-name">Gemini</div>
+                  <div class="model-desc">场景描述 · 多模态</div>
+                </div>
+                <div class="model-check">✓</div>
+              </div>
+              <div class="model-card" data-model="deepseek">
+                <div class="model-icon deepseek">DS</div>
+                <div class="model-info">
+                  <div class="model-name">DeepSeek</div>
+                  <div class="model-desc">技术术语 · 精确定义</div>
+                </div>
+                <div class="model-check">✓</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-generate" id="generateBtn" onclick="generatePrompt()">
+            <span class="btn-icon">✦</span>
+            <span class="btn-text">生成提示词</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="output-section" id="outputSection" style="display:none">
+        <div class="card result-card">
+          <div class="result-header">
+            <h2 class="section-title">生成结果</h2>
+            <div class="result-actions">
+              <button class="btn-icon-only" onclick="copyResult()" title="复制">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                复制
+              </button>
+            </div>
+          </div>
+          <div class="result-body">
+            <div class="result-raw" id="resultRaw"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="loading" id="loading" style="display:none">
+        <div class="loading-inner">
+          <div class="spinner"></div>
+          <p>正在生成提示词...</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>AI 提示词生成器 &nbsp;·&nbsp; 基于 Claude Sonnet 4.6 驱动</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
